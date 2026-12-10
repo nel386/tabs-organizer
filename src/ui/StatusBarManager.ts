@@ -12,9 +12,10 @@ export class StatusBarManager {
     private tabsService: TabsService
   ) {
     this.statusBarItem = vscode.window.createStatusBarItem(
-      vscode.StatusBarAlignment.Left,
+      vscode.StatusBarAlignment.Right,
       100
     );
+    this.statusBarItem.name = 'Branch Tabs Manager';
     this.statusBarItem.command = 'branchTabs.showQuickMenu';
   }
 

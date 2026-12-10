@@ -136,7 +136,11 @@ function registerCommands(context: vscode.ExtensionContext): void {
 
 function setupBranchWatcher(context: vscode.ExtensionContext): void {
   const disposable = gitService.onBranchChange(async (newBranch, oldBranch) => {
-    Logger.info(`Branch changed from ${oldBranch} to ${newBranch}`);
+    if (oldBranch) {
+      Logger.info(`Branch changed from ${oldBranch} to ${newBranch}`);
+    } else {
+      Logger.info(`Git branch detected: ${newBranch}`);
+    }
 
     try {
       if (autoSaveTimeout) {
@@ -144,10 +148,12 @@ function setupBranchWatcher(context: vscode.ExtensionContext): void {
         autoSaveTimeout = undefined;
       }
 
-      await saveTabs(oldBranch);
+      if (oldBranch) {
+        await saveTabs(oldBranch);
 
-      if (configService.autoRestore) {
-        await restoreTabs(newBranch);
+        if (configService.autoRestore) {
+          await restoreTabs(newBranch);
+        }
       }
 
       await statusBarManager.update();

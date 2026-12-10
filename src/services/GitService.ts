@@ -137,7 +137,7 @@ export class GitService {
   }
 
   onBranchChange(
-    callback: (newBranch: string, oldBranch: string) => void | Promise<void>
+    callback: (newBranch: string, oldBranch: string | undefined) => void | Promise<void>
   ): vscode.Disposable {
     if (!this.currentRepository) {
       throw new Error('Git repository not initialized');
@@ -152,7 +152,7 @@ export class GitService {
         return;
       }
 
-      if (previousBranch && newBranch !== previousBranch) {
+      if (newBranch !== previousBranch) {
         void callback(newBranch, previousBranch);
       }
 
