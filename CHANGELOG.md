@@ -2,6 +2,11 @@
 
 All notable changes to this extension are documented in this file.
 
+## [0.3.4] - 2026-12-10
+
+### Fixed
+- Corrected package lock metadata so clean installs and Marketplace publishing complete successfully.
+
 ## [0.3.3] - 2026-12-10
 
 ### Fixed
