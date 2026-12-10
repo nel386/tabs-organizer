@@ -2,7 +2,7 @@
   "name": "tabs-organizer",
   "displayName": "Branch Tabs Manager",
   "description": "Save and restore opened tabs automatically per Git branch",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "nel386",
   "author": {
     "name": "nel386"
@@ -37,6 +37,9 @@
   ],
   "activationEvents": [
     "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
   ],
   "main": "./dist/extension.js",
   "contributes": {

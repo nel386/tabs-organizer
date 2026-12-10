@@ -2,6 +2,11 @@
 
 All notable changes to this extension are documented in this file.
 
+## [0.3.2] - 2026-12-10
+
+### Fixed
+- The built-in Git extension is now declared as an activation dependency and activated before its API is read, preventing startup races that left Branch Tabs Manager without Git functionality.
+
 ## [0.3.1] - 2026-06-08
 
 ### Changed
