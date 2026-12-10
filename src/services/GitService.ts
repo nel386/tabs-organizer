@@ -37,10 +37,24 @@ export class GitService {
   private onDidInitializeCallbacks: Array<(gitService: GitService) => void> = [];
 
   async initialize(): Promise<boolean> {
-    const gitExtension = vscode.extensions.getExtension<GitExtensionExports>('vscode.git')?.exports;
-    this.gitApi = gitExtension?.getAPI(1);
+    const gitExtension = vscode.extensions.getExtension<GitExtensionExports>('vscode.git');
+    if (!gitExtension) {
+      Logger.warn('VS Code Git extension is unavailable');
+      return false;
+    }
+
+    try {
+      const gitExports = gitExtension.isActive
+        ? gitExtension.exports
+        : await gitExtension.activate();
+      this.gitApi = gitExports?.getAPI(1);
+    } catch (error) {
+      Logger.error('Failed to activate the VS Code Git extension', error);
+      return false;
+    }
 
     if (!this.gitApi) {
+      Logger.warn('VS Code Git extension did not provide its API');
       return false;
     }
 
